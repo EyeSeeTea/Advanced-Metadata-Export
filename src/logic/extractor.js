@@ -178,15 +178,17 @@ function cleanJson(json) {
     let result = json;
     
     // Remove common properties
-    if (this.key === 'sharing') this.update({});
-    if (this.key === 'createdBy') this.update({});
-    if (this.key === 'lastUpdatedBy') this.update({});
-    if (this.key === 'created') this.update(undefined);
-    if (this.key === 'lastUpdated') this.update(undefined);
-    if (this.key === 'user') this.update({});
-    if (this.key === 'access') this.update({});
-    if (this.key === 'favorites') this.update({});
-    if (this.key === 'favorite') this.update({});
+    traverse(result).forEach(function (item) {
+        if (this.key === 'sharing') this.update({});
+        if (this.key === 'createdBy') this.update({});
+        if (this.key === 'lastUpdatedBy') this.update({});
+        if (this.key === 'created') this.update(undefined);
+        if (this.key === 'lastUpdated') this.update(undefined);
+        if (this.key === 'user') this.update({});
+        if (this.key === 'access') this.update({});
+        if (this.key === 'favorites') this.update({});
+        if (this.key === 'favorite') this.update({});
+    });
     
     if (store.getState().settings[actionTypes.SETTINGS_USER_CLEAN_UP] === settingsAction.USER_CLEAN_UP_REMOVE_OPTION) {
         traverse(result).forEach(function (item) {
