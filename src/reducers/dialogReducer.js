@@ -1,14 +1,17 @@
 import * as actionTypes from "../actions/actionTypes";
 
-const dialog = (state = {
-    adminDialogOpen: false,
-    optionsDialogOpen: false,
-    jsonDialogOpen: false,
-    snackbarOpen: false,
-    jsonDialogMessage: '',
-    snackbarMessage: ''
-}, action) => {
-    let newState = {...state};
+const dialog = (
+    state = {
+        adminDialogOpen: false,
+        optionsDialogOpen: false,
+        jsonDialogOpen: false,
+        snackbarOpen: false,
+        jsonDialogMessage: "",
+        snackbarMessage: "",
+    },
+    action
+) => {
+    let newState = { ...state };
     switch (action.type) {
         case actionTypes.DIALOG_ADMIN_SHOW:
             newState.adminDialogOpen = action.show;
