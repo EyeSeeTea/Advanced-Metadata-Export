@@ -7,7 +7,6 @@ import {
     GRID_STATE_CHANGE
 } from '../actions/actionTypes';
 import {gridInitialState} from '../actions/gridAction';
-import {Extractor} from "../logic/extractor";
 
 const grid = (state = gridInitialState, action) => {
     let newState = {...state};
