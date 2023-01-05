@@ -16,8 +16,8 @@ const grid = (state = gridInitialState, action) => {
             if (action.partialStateName === 'selection') {
                 newState.selectionAsIndeterminate = _.difference(state.selectionAsIndeterminate,
                     _.difference(state.selection, action.partialStateValue));
-                Extractor.getInstance().initialFetchAndRetrieve(
-                    _.difference(action.partialStateValue, state.selection));
+                // Extractor.getInstance().initialFetchAndRetrieve(
+                //     _.difference(action.partialStateValue, state.selection));
             }
             return {
                 ...newState,
