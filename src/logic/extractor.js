@@ -101,7 +101,7 @@ ExtractorClass.prototype.parseElements = async function (elementsArray) {
         let requestUrl = this.d2.Api.getApi().baseUrl +
             '/metadata.json?fields=:all&defaults=EXCLUDE&filter=id:in:[' + elements.slice(i, i + 100).toString() + ']';
         if (this.debug) console.log('parseElements: ' + requestUrl);
-        promises.push(axios.get(requestUrl));
+        promises.push(axios.get(requestUrl, { withCredentials: true }));
     }
     let result = await Promise.all(promises);
     const data = result.map(result => result.data);
