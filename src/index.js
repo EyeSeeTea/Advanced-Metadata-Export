@@ -21,8 +21,9 @@ D2Library.getManifest('manifest.webapp').then((manifest) => {
             : config.baseUrl = window.location.href.includes('/api') ? window.location.href.split('/api')[0] + '/api'
                 : undefined;
 
-    // Set credentials
-    if (process.env.REACT_APP_DEBUG === 'true') {
+    // Set credentials: only in development (yarn start). In production builds this branch is removed, and the
+    // build command overrides the variables, so a login in .env/.env.local never ships in the bundle.
+    if (process.env.NODE_ENV === 'development' && process.env.REACT_APP_DEBUG === 'true') {
         console.log('Starting React App in DEBUG mode with user: ' + process.env.REACT_APP_DHIS2_USERNAME);
         config.headers = {
             Authorization: "Basic " + btoa(process.env.REACT_APP_DHIS2_USERNAME + ':' + process.env.REACT_APP_DHIS2_PASSWORD)
